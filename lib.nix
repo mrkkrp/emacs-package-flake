@@ -17,7 +17,7 @@
       };
       attrs0 = {
         buildInputs = [
-          (pkgs.emacs28WithPackages (epkgs:
+          (pkgs.emacs.pkgs.withPackages (epkgs:
             map
               (x: builtins.getAttr x epkgs)
               (deps ++ (if doErt then [ "ert-runner" ] else [ ])
